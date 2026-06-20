@@ -51,3 +51,36 @@ const counterObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.5 });
 
 counters.forEach(counter => counterObserver.observe(counter));
+
+// ── NIGHT MODE TOGGLE ──
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+const navLogo = document.getElementById('navLogo');
+
+// Load saved preference
+if (localStorage.getItem('nightMode') === 'true') {
+    body.classList.add('night-mode');
+    themeToggle.checked = true;
+    if (navLogo) navLogo.src = 'img/logo-dark.png';
+}
+
+themeToggle.addEventListener('change', () => {
+    if (themeToggle.checked) {
+        // Fade logo out, swap, fade back in
+        navLogo.style.opacity = '0';
+        setTimeout(() => {
+            navLogo.src = 'img/logo-dark.png';
+            navLogo.style.opacity = '1';
+        }, 300);
+        body.classList.add('night-mode');
+        localStorage.setItem('nightMode', 'true');
+    } else {
+        navLogo.style.opacity = '0';
+        setTimeout(() => {
+            navLogo.src = 'img/logo.png';
+            navLogo.style.opacity = '1';
+        }, 300);
+        body.classList.remove('night-mode');
+        localStorage.setItem('nightMode', 'false');
+    }
+});
